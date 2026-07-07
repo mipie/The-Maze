@@ -1,17 +1,28 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class CharacterMovement : MonoBehaviour
 {
      [Header("Configuration Movement")]
      public float runSpeed = 5f;
      public float gravity = -9.81f;
-     public float jumpHeight = 1.5f;
+     public float jumpHeight = 1.0f;
      public float walkSpeed = 2f;
      
      [Header("Action Input")]
      public InputActionReference moveAction;
      public InputActionReference jumpAction;
+     
+     [Header("Stamina Configuration")]
+     public Image staminaBar;
+     public float currentStamina, maxStamina;
+     public float runCost;
+     public float chargeRate;
+     private Coroutine _recharge;
+     
      
      private CharacterController _controller;
      private CameraMovement _cameraMovement;
@@ -78,10 +89,31 @@ public class CharacterMovement : MonoBehaviour
     {
         if (Keyboard.current.shiftKey.isPressed)
         {
+            currentStamina -= Time.deltaTime * runCost;
+            if (currentStamina < 0)
+            {
+                currentStamina = 0;
+                return walkSpeed;
+            }
+            staminaBar.fillAmount = currentStamina / maxStamina;
+            if (_recharge != null) StopCoroutine(_recharge);
+            _recharge = StartCoroutine(RechargeStamina());
             return runSpeed;
         }
         
         return walkSpeed;
-        
+    }
+
+    private IEnumerator RechargeStamina()
+    {
+        yield return new WaitForSeconds(1f);
+
+        while (currentStamina < maxStamina)
+        {
+            currentStamina += chargeRate / 10f;
+            if (currentStamina > maxStamina) currentStamina = maxStamina;
+            staminaBar.fillAmount = Mathf.Clamp01(currentStamina / maxStamina); 
+            yield return new WaitForSeconds(1f);
+        }
     }
 }

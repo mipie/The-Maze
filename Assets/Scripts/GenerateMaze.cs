@@ -9,13 +9,13 @@ public class GenerateMaze : MonoBehaviour
     private readonly Cell[,] _grid = new Cell[Width, Height];
     private Stack<Vector2Int> _visitedCells;
     
-    
     [Header("Cell")]
     public GameObject wallPrefab;
     public GameObject floorPrefab;
     public GameObject ceilingPrefab;
     public float cellSize = 10f;
     public float wallHeight = 2f;
+    public List<GameObject> collectiblePrefabs;
     private void Start()
     {
         _visitedCells = new Stack<Vector2Int>();
@@ -42,6 +42,8 @@ public class GenerateMaze : MonoBehaviour
                 
                 // floor prefab
                 Instantiate(floorPrefab, cellCenter, Quaternion.identity);
+                
+                // Instantiate(collectiblePrefabs[Random.Range(0, collectiblePrefabs.Count)], cellCenter, Quaternion.identity);
                 
                 // wall prefab
                 if (cell.wallNorth)

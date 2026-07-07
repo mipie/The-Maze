@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,12 +7,16 @@ public class GameOver : MonoBehaviour
 {
     public List<GameObject> stars;
     public List<GameObject> noStars;
-    public int score;
-    public int timeRemaining;
+    public int currentStar;
+    public TextMeshProUGUI timeRemaining;
 
     private void Start()
     {
         ShowStars();
+        var t = PlayerPrefs.GetFloat("TimeRemaining", 0);
+        var minutes = Mathf.FloorToInt(t / 60);
+        var seconds = Mathf.FloorToInt(t % 60);
+        timeRemaining.text = "Time remaining: " + minutes.ToString("00") + ":" + seconds.ToString("00");
     }
     
     public void BackToMenu()
@@ -26,28 +31,17 @@ public class GameOver : MonoBehaviour
             Debug.LogError("Please assign 3 stars and 3 noStars in the Inspector!");
             return;
         }
-        switch (score)
+        for (var i = 0; i < 3; i++)
         {
-            case 0:
-                noStars[0].SetActive(true);
-                noStars[1].SetActive(true);
-                noStars[2].SetActive(true);
-                break;
-            case 1:
-                stars[0].SetActive(true);
-                noStars[1].SetActive(true);
-                noStars[2].SetActive(true);
-                break;
-            case 2:
-                stars[0].SetActive(true);
-                stars[1].SetActive(true);
-                noStars[2].SetActive(true);
-                break;
-            case 3:
-                stars[0].SetActive(true);
-                stars[1].SetActive(true);
-                stars[2].SetActive(true);
-                break;
+            if (i < currentStar)
+            {
+                stars[i].SetActive(true);
+            }
+
+            if (i >= currentStar)
+            {
+                noStars[i].SetActive(true);
+            }
         }
     }
 }
