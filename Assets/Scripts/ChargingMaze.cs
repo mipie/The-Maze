@@ -5,14 +5,13 @@ using UnityEngine.UI;
 
 public class ChargingMaze : MonoBehaviour
 {
-    public Image progressBar;   
-    public float chargingTime;
+    public Image progressBar;
     
     private void Start()
     {
         if (progressBar == null)
         {
-            Debug.LogError("progressBar n'est pas assigné dans l'Inspector!");
+            Debug.LogError("progressBar is not assigned to the Inspector!");
             return;
         }
         StartCoroutine(ChargingCoroutine());
@@ -24,7 +23,7 @@ public class ChargingMaze : MonoBehaviour
         asyncLoad.allowSceneActivation = false;
 
         float fakeProgress = 0f;
-        float fakeDuration = 3f; // secondes que la barre prend pour se remplir
+        float fakeDuration = 3f;
 
         while (fakeProgress < 1f)
         {
