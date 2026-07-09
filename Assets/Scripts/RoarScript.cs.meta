@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 9399818c3cb9215d48b07993bbada0e4
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - roarSound: {fileID: 8300000, guid: 5cf552adaccb9b42fbba337e356d3829, type: 3}
+  - roarSoundSource: {instanceID: 0}
+  - player: {fileID: 2878642516886189826, guid: 6312c0c91f712b5b786e882ff8fe32c2, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

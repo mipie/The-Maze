@@ -11,6 +11,8 @@ public class WinMenu : MonoBehaviour
     public TextMeshProUGUI timeText;
     public void Start()
     {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         var t = PlayerPrefs.GetFloat("TimeRemaining", 0);
         var minutes = Mathf.FloorToInt(t / 60);
         var seconds = Mathf.FloorToInt(t % 60);

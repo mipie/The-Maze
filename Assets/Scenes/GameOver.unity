@@ -1390,7 +1390,6 @@ MonoBehaviour:
   - {fileID: 675805948}
   - {fileID: 851347229}
   currentStar: 0
-  timer: {fileID: 0}
   timeRemaining: {fileID: 1079887090}
 --- !u!1 &1843440770
 GameObject:

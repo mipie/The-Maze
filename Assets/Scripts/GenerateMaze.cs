@@ -1,5 +1,8 @@
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.AI.Navigation;
+using UnityEngine.AI;
 
 
 public class GenerateMaze : MonoBehaviour
@@ -8,6 +11,8 @@ public class GenerateMaze : MonoBehaviour
     private const int Height = 8;
     private readonly Cell[,] _grid = new Cell[Width, Height];
     private Stack<Vector2Int> _visitedCells;
+    private Vector2Int _playerSpawnCell;
+    private Vector2Int _portalCell;
     
     [Header("Cell")]
     public GameObject wallPrefab;
@@ -15,7 +20,15 @@ public class GenerateMaze : MonoBehaviour
     public GameObject ceilingPrefab;
     public float cellSize = 10f;
     public float wallHeight = 2f;
-    public List<GameObject> collectiblePrefabs;
+    
+    [Header("GameObjects Positions")]
+    public GameObject playerPrefab;
+    public GameObject finishPrefab;
+    public GameObject enemyPrefab;
+    
+    [Header("AI Surface")]
+    public NavMeshSurface navMeshSurface;
+    
     private void Start()
     {
         _visitedCells = new Stack<Vector2Int>();
@@ -28,7 +41,77 @@ public class GenerateMaze : MonoBehaviour
         } 
         Dfs();
         SpawnMaze();
+        StartCoroutine(BakeAndSpawn());
+
     }
+
+    private IEnumerator BakeAndSpawn()
+    {
+        SpawnPlayer();
+        
+        yield return null;
+        // Premier bake
+        navMeshSurface.enabled = true;
+        navMeshSurface.BuildNavMesh();
+    
+        // Attend que les obstacles carvent
+        yield return new WaitForSeconds(0.5f);
+    
+        // Deuxième bake avec les obstacles
+        navMeshSurface.BuildNavMesh();
+    
+        yield return new WaitForSeconds(0.5f);
+    
+        SpawnPortal();
+        SpawnEnemies();
+    }
+
+    private Vector2Int GetRandomEnemyCell(List<Vector2Int> cellsOccupied)
+    {
+        Vector2Int cell;
+        do
+        {
+            cell = new Vector2Int(Random.Range(0, Width), Random.Range(0, Height));
+        } while (cellsOccupied.Contains(cell));
+
+        return cell;
+    }
+
+    private void SpawnEnemies()
+    {
+        var occupied = new List<Vector2Int> {_playerSpawnCell, _portalCell};
+
+        var cell1 = GetRandomEnemyCell(occupied);
+        occupied.Add(cell1);
+        
+        var cell2 = GetRandomEnemyCell(occupied);
+        occupied.Add(cell2);
+        
+        var cell3 = GetRandomEnemyCell(occupied);
+        occupied.Add(cell3);
+        
+        Instantiate(enemyPrefab, new Vector3(cell1.x * cellSize, 0f, cell1.y * cellSize), Quaternion.identity);
+        Instantiate(enemyPrefab, new Vector3(cell2.x * cellSize, 0f, cell2.y * cellSize), Quaternion.identity);
+        Instantiate(enemyPrefab, new Vector3(cell3.x * cellSize, 0f, cell3.y * cellSize), Quaternion.identity);
+    }
+    private void SpawnPlayer()
+    {
+        _playerSpawnCell = new Vector2Int(Random.Range(0, Width), Random.Range(0, Height));
+        var spawnPosition = new Vector3(_playerSpawnCell.x * cellSize, 0.5f, _playerSpawnCell.y * cellSize);
+        playerPrefab.transform.position = spawnPosition;
+        Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
+    }
+
+    private void SpawnPortal()
+    {
+        do
+        {
+            _portalCell = new Vector2Int(Random.Range(0, Width), Random.Range(0, Height));
+        } while (_portalCell == _playerSpawnCell);
+        var spawnPosition = new Vector3(_portalCell.x *cellSize, 0f, _portalCell.y *cellSize);
+        Instantiate(finishPrefab, spawnPosition, Quaternion.identity);
+    }
+
 
     private void SpawnMaze()
     {
@@ -41,33 +124,33 @@ public class GenerateMaze : MonoBehaviour
                 // Placing the prefab using CellCenter
                 
                 // floor prefab
-                Instantiate(floorPrefab, cellCenter, Quaternion.identity);
-                
-                // Instantiate(collectiblePrefabs[Random.Range(0, collectiblePrefabs.Count)], cellCenter, Quaternion.identity);
+                GameObject floor = Instantiate(floorPrefab, cellCenter, Quaternion.identity);
+                // fix to allow the monster to move every floor
+                floor.transform.localScale = new Vector3(1.05f, 1f, 1.05f);
                 
                 // wall prefab
                 if (cell.wallNorth)
                 {
-                    Instantiate(wallPrefab, cellCenter + new Vector3(0, 0, cellSize / 2), Quaternion.Euler(0, 0, 0));
+                    GameObject wall = Instantiate(wallPrefab, cellCenter + new Vector3(0, 0, cellSize / 2), Quaternion.Euler(0, 0, 0));
                 }
 
                 if (cell.wallSouth)
                 {
-                    Instantiate(wallPrefab, cellCenter + new Vector3(0, 0, -cellSize / 2), Quaternion.Euler(0, 0, 0));
+                    GameObject wall = Instantiate(wallPrefab, cellCenter + new Vector3(0, 0, -cellSize / 2), Quaternion.Euler(0, 0, 0));
                 }
 
                 if (cell.wallEast)
                 {
-                    Instantiate(wallPrefab, cellCenter + new Vector3(cellSize / 2, 0, 0), Quaternion.Euler(0, 90, 0));
+                    GameObject wall = Instantiate(wallPrefab, cellCenter + new Vector3(cellSize / 2, 0, 0), Quaternion.Euler(0, 90, 0));
                 }
 
                 if (cell.wallWest)
                 {
-                    Instantiate(wallPrefab, cellCenter + new Vector3(-cellSize / 2, 0, 0), Quaternion.Euler(0, 90, 0));
+                    GameObject wall = Instantiate(wallPrefab, cellCenter + new Vector3(-cellSize / 2, 0, 0), Quaternion.Euler(0, 90, 0));
                 }
                 
                 // Ceiling Prefab
-                Instantiate(ceilingPrefab, cellCenter + new Vector3(0, wallHeight, 0),  Quaternion.identity);
+                // Instantiate(ceilingPrefab, cellCenter + new Vector3(0, wallHeight, 0),  Quaternion.identity);
             }
         }
     }

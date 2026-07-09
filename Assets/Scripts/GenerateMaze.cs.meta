@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: e1aed9692b62b9b9385eb7721bffb7cd
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - wallPrefab: {fileID: 5722411218383543604, guid: 658c90b185100a68b85167525155882e, type: 3}
+  - floorPrefab: {fileID: 3869240784986173358, guid: 34d4f5f2167eee35ab1277c814c3514f, type: 3}
+  - ceilingPrefab: {fileID: 6458646547321642849, guid: a1022abb053f05e1e8a2afc9d0637551, type: 3}
+  - playerPrefab: {fileID: 2878642516886189826, guid: 6312c0c91f712b5b786e882ff8fe32c2, type: 3}
+  - finishPrefab: {fileID: 8918175083306843877, guid: f546e48c3995d33479c34ed605db241c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

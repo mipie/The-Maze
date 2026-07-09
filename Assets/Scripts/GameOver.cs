@@ -12,6 +12,8 @@ public class GameOver : MonoBehaviour
 
     private void Start()
     {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         ShowStars();
         var t = PlayerPrefs.GetFloat("TimeRemaining", 0);
         var minutes = Mathf.FloorToInt(t / 60);

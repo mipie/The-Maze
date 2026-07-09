@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class TimerScript : MonoBehaviour
 {
-    public float timer = 1500f;
+    public float timer = 720f;
     public TextMeshProUGUI timerText;
     // Update is called once per frame
     void Update()

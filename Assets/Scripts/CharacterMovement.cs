@@ -1,7 +1,8 @@
+using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class CharacterMovement : MonoBehaviour
@@ -33,6 +34,7 @@ public class CharacterMovement : MonoBehaviour
      {
          _controller = gameObject.GetComponent<CharacterController>();
          _cameraMovement = gameObject.GetComponent<CameraMovement>();
+         staminaBar = UIManager.Instance.staminaBar;
          
      }
 
@@ -53,6 +55,16 @@ public class CharacterMovement : MonoBehaviour
         if (_cameraMovement.canMove)
         {
             Move();
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("Trigger hit: " + other.gameObject.tag);
+        if (other.gameObject.CompareTag("Portal"))
+        {
+            PlayerPrefs.SetFloat("TimeRemaining", UIManager.Instance.timer);
+            SceneManager.LoadScene("WinMenu");
         }
     }
 
