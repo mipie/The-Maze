@@ -26,6 +26,7 @@ public class WinMenu : MonoBehaviour
 
     private void ShowStars()
     {
+        currentStar = PlayerPrefs.GetInt("Collectibles", 0);
         if (stars.Count < 3 || noStars.Count < 3)
         {
             Debug.LogError("Please assign 3 stars and 3 noStars in the Inspector!");

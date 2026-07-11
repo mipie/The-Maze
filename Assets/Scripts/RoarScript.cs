@@ -24,11 +24,11 @@ public class RoarScript : MonoBehaviour
     {
         if (!_player) return;
         float distance = Vector3.Distance(_player.transform.position, transform.position);
-        if (distance <= 5f && !roarSoundSource.isPlaying)
-        {
-            roarSoundSource.clip = roarSound;
-            roarSoundSource.Play();
-        }
+        if (distance > 10f && roarSoundSource.isPlaying) return;
+        
+        roarSoundSource.clip = roarSound;
+        roarSoundSource.Play();
+        
         
     }
 }

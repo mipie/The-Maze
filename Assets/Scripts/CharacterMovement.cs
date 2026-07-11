@@ -29,6 +29,7 @@ public class CharacterMovement : MonoBehaviour
      private CameraMovement _cameraMovement;
      private Vector3 _playerVelocity;
      private bool _isGrounded;
+     public int nbrCollectibles;
     
      private void Awake()
      {
@@ -66,6 +67,13 @@ public class CharacterMovement : MonoBehaviour
             PlayerPrefs.SetFloat("TimeRemaining", UIManager.Instance.timer);
             SceneManager.LoadScene("WinMenu");
         }
+
+        if (!other.gameObject.CompareTag("Collectible")) return;
+        
+        nbrCollectibles += 1;
+        Destroy(other.gameObject);
+        PlayerPrefs.SetInt("Collectibles", nbrCollectibles);
+        
     }
 
     private void Move()
@@ -99,21 +107,18 @@ public class CharacterMovement : MonoBehaviour
 
     private float GetSpeed()
     {
-        if (Keyboard.current.shiftKey.isPressed)
-        {
-            currentStamina -= Time.deltaTime * runCost;
-            if (currentStamina < 0)
-            {
-                currentStamina = 0;
-                return walkSpeed;
-            }
-            staminaBar.fillAmount = currentStamina / maxStamina;
-            if (_recharge != null) StopCoroutine(_recharge);
-            _recharge = StartCoroutine(RechargeStamina());
-            return runSpeed;
-        }
+        if (!Keyboard.current.shiftKey.isPressed) return walkSpeed;
         
-        return walkSpeed;
+        currentStamina -= Time.deltaTime * runCost;
+        if (currentStamina < 0)
+        {
+            currentStamina = 0;
+            return walkSpeed;
+        }
+        staminaBar.fillAmount = currentStamina / maxStamina;
+        if (_recharge != null) StopCoroutine(_recharge);
+        _recharge = StartCoroutine(RechargeStamina());
+        return runSpeed;
     }
 
     private IEnumerator RechargeStamina()

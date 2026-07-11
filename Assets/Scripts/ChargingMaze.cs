@@ -20,6 +20,11 @@ public class ChargingMaze : MonoBehaviour
     private IEnumerator ChargingCoroutine()
     {
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("Game");
+        if (asyncLoad == null)
+        {
+            Debug.LogError("Scene 'Game' could not be loaded. Check Build Settings.");
+            yield break;
+        }
         asyncLoad.allowSceneActivation = false;
 
         float fakeProgress = 0f;

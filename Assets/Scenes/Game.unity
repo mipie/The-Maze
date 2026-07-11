@@ -154,9 +154,11 @@ MonoBehaviour:
   ceilingPrefab: {fileID: 6458646547321642849, guid: a1022abb053f05e1e8a2afc9d0637551, type: 3}
   cellSize: 10
   wallHeight: 2
+  occupiedCell: []
   playerPrefab: {fileID: 2878642516886189826, guid: 6312c0c91f712b5b786e882ff8fe32c2, type: 3}
   finishPrefab: {fileID: 8918175083306843877, guid: f546e48c3995d33479c34ed605db241c, type: 3}
   enemyPrefab: {fileID: 6419297094595051201, guid: c6bb0391950e9e717a10cc32d851381e, type: 3}
+  collectiblePrefab: {fileID: 3824110197468282073, guid: f4872b50e9e39e3469946219b9ee754b, type: 3}
   navMeshSurface: {fileID: 49057264}
 --- !u!4 &49057263
 Transform:

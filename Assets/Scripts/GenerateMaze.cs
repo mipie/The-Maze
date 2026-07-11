@@ -20,17 +20,20 @@ public class GenerateMaze : MonoBehaviour
     public GameObject ceilingPrefab;
     public float cellSize = 10f;
     public float wallHeight = 2f;
+    public List<Vector2Int> occupiedCell;
     
     [Header("GameObjects Positions")]
     public GameObject playerPrefab;
     public GameObject finishPrefab;
     public GameObject enemyPrefab;
+    public GameObject collectiblePrefab;
     
     [Header("AI Surface")]
     public NavMeshSurface navMeshSurface;
     
     private void Start()
     {
+        PlayerPrefs.SetInt("Collectibles", 0);
         _visitedCells = new Stack<Vector2Int>();
         for (var i = 0; i < Width; i++)
         {
@@ -42,6 +45,7 @@ public class GenerateMaze : MonoBehaviour
         Dfs();
         SpawnMaze();
         StartCoroutine(BakeAndSpawn());
+        occupiedCell = new List<Vector2Int> {_playerSpawnCell, _portalCell} ;
 
     }
 
@@ -64,9 +68,10 @@ public class GenerateMaze : MonoBehaviour
     
         SpawnPortal();
         SpawnEnemies();
+        SpawnCollectible();
     }
 
-    private Vector2Int GetRandomEnemyCell(List<Vector2Int> cellsOccupied)
+    private Vector2Int GetRandomCell(List<Vector2Int> cellsOccupied)
     {
         Vector2Int cell;
         do
@@ -79,16 +84,14 @@ public class GenerateMaze : MonoBehaviour
 
     private void SpawnEnemies()
     {
-        var occupied = new List<Vector2Int> {_playerSpawnCell, _portalCell};
-
-        var cell1 = GetRandomEnemyCell(occupied);
-        occupied.Add(cell1);
+        var cell1 = GetRandomCell(occupiedCell);
+        occupiedCell.Add(cell1);
         
-        var cell2 = GetRandomEnemyCell(occupied);
-        occupied.Add(cell2);
+        var cell2 = GetRandomCell(occupiedCell);
+        occupiedCell.Add(cell2);
         
-        var cell3 = GetRandomEnemyCell(occupied);
-        occupied.Add(cell3);
+        var cell3 = GetRandomCell(occupiedCell);
+        occupiedCell.Add(cell3);
         
         Instantiate(enemyPrefab, new Vector3(cell1.x * cellSize, 0f, cell1.y * cellSize), Quaternion.identity);
         Instantiate(enemyPrefab, new Vector3(cell2.x * cellSize, 0f, cell2.y * cellSize), Quaternion.identity);
@@ -110,6 +113,22 @@ public class GenerateMaze : MonoBehaviour
         } while (_portalCell == _playerSpawnCell);
         var spawnPosition = new Vector3(_portalCell.x *cellSize, 0f, _portalCell.y *cellSize);
         Instantiate(finishPrefab, spawnPosition, Quaternion.identity);
+    }
+
+    private void SpawnCollectible()
+    {
+        var cell1 = GetRandomCell(occupiedCell);
+        occupiedCell.Add(cell1);
+        var cell2 = GetRandomCell(occupiedCell);
+        occupiedCell.Add(cell2);
+        var cell3 = GetRandomCell(occupiedCell);
+        occupiedCell.Add(cell3);
+        
+        
+        Instantiate(collectiblePrefab, new Vector3(cell1.x * cellSize, 0.13f, cell1.y * cellSize), Quaternion.identity);
+        Instantiate(collectiblePrefab, new Vector3(cell2.x * cellSize, 0.13f, cell2.y * cellSize), Quaternion.identity);
+        Instantiate(collectiblePrefab, new Vector3(cell3.x * cellSize, 0.13f, cell3.y * cellSize), Quaternion.identity);
+        
     }
 
 

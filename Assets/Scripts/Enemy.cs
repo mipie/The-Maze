@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour
     public AudioClip footStepSound;
     [FormerlySerializedAs("_animator")] public Animator animator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         _agent = GetComponent<NavMeshAgent>();
         _agent.enabled = false;
@@ -23,21 +23,21 @@ public class Enemy : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if (_isChasing && _player)
+        if (!_isChasing || _player == null) return;
+    
+        _agent.SetDestination(_player.transform.position);
+        animator.SetBool("isRunning", _agent.velocity.magnitude > 0.1f);
+    
+        // GameOver seulement si très proche du joueur
+        if (_agent.remainingDistance < 1f && !_agent.pathPending)
         {
-            _agent.SetDestination(_player.transform.position);
-            animator.SetBool("isRunning", true);
-            
-            if (!_agent.pathPending && _agent.remainingDistance <= 1f)
-            {
-                animator.SetBool("isRunning", false);
-                PlayerPrefs.SetFloat("TimeRemaining", UIManager.Instance.timer);
-                SceneManager.LoadScene("GameOver");
-            }
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            PlayerPrefs.SetFloat("TimeRemaining", UIManager.Instance.timer);
+            SceneManager.LoadScene("GameOver");
         }
-
     }
 
     private IEnumerator StartChasing()
@@ -45,7 +45,7 @@ public class Enemy : MonoBehaviour
         yield return new WaitForSeconds(chaseDelay);
         _player = GameObject.FindWithTag("Player");
     
-        if (_player == null)
+        if (!_player)
             Debug.LogError("Player not found");
         else
             Debug.Log("Player found: " + _player.name);
