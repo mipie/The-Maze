@@ -68,10 +68,54 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 16fe3336f622449fdb8028968342f85b, type: 2}
+    - target: {fileID: 378562361743834889, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 378562361743834889, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d464395faac9408adb4863ce81608cb2, type: 2}
     - target: {fileID: 919132149155446097, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
       propertyPath: m_Name
       value: Drakonit_monster_lod_0
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897642128057099887, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.637
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897642128057099887, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.019
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897642128057099887, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.252
+      objectReference: {fileID: 0}
+    - target: {fileID: 3465417334643850595, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3465417334643850595, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.082
+      objectReference: {fileID: 0}
+    - target: {fileID: 3465417334643850595, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 6768711517903406209, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6768711517903406209, guid: d5383aff41ea14648965e3e5484ce35d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d464395faac9408adb4863ce81608cb2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -135,8 +179,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   chaseDelay: 10
-  audioSource: {fileID: -4825675217919292254}
+  weaponBone: {fileID: 0}
+  weapon: {fileID: 0}
+  roarSource: {fileID: 3245449347001165064}
+  stepSource: {fileID: -4825675217919292254}
   footStepSound: {fileID: 8300000, guid: 398a631f92a5b2e4fbbf36e67e05e653, type: 3}
+  roarSound: {fileID: 8300000, guid: a70723e109e6b6b4999f6259f6533023, type: 3}
   animator: {fileID: 1830523558140904133}
 --- !u!95 &1830523558140904133
 Animator:
@@ -167,7 +215,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6419297094595051201}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9399818c3cb9215d48b07993bbada0e4, type: 3}
   m_Name: 
@@ -187,7 +235,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 398a631f92a5b2e4fbbf36e67e05e653, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.394
+  m_Volume: 0.24
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -282,7 +330,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 5cf552adaccb9b42fbba337e356d3829, type: 3}
+  m_Resource: {fileID: 8300000, guid: a70723e109e6b6b4999f6259f6533023, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -290,7 +338,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 256
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -328,7 +376,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -343,7 +391,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.49722221
       inSlope: 0
       outSlope: 0
       tangentMode: 0

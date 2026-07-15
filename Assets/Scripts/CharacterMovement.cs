@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -24,6 +23,9 @@ public class CharacterMovement : MonoBehaviour
      public float chargeRate;
      private Coroutine _recharge;
      
+     [Header("Pause Configuration")] 
+     private GameObject _pauseMenu;
+     
      
      private CharacterController _controller;
      private CameraMovement _cameraMovement;
@@ -35,6 +37,7 @@ public class CharacterMovement : MonoBehaviour
      {
          _controller = gameObject.GetComponent<CharacterController>();
          _cameraMovement = gameObject.GetComponent<CameraMovement>();
+         _pauseMenu = gameObject.GetComponent<GameObject>();
          staminaBar = UIManager.Instance.staminaBar;
          
      }
@@ -42,17 +45,6 @@ public class CharacterMovement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            if (_cameraMovement.canMove)
-            {
-                _cameraMovement.DisableController();
-            }
-            else
-            {
-                _cameraMovement.EnableController();    
-            }
-        }
         if (_cameraMovement.canMove)
         {
             Move();

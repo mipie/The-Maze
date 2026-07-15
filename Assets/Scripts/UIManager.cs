@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance;
     public Image staminaBar;
     public TextMeshProUGUI timerText;
+    public TextMeshProUGUI collectibleText;
     public float timer = 720f;
 
     private void Awake()
@@ -17,6 +18,12 @@ public class UIManager : MonoBehaviour
     }
 
     private void Update()
+    {
+        TimerController();
+        CollectibleCollected();
+    }
+
+    private void TimerController()
     {
         timer -= Time.deltaTime;
         timer = Mathf.Max(timer, 0);
@@ -31,5 +38,12 @@ public class UIManager : MonoBehaviour
             PlayerPrefs.SetFloat("TimeRemaining", 0);
             SceneManager.LoadScene("GameOver");
         }
+    }
+    
+    private void CollectibleCollected()
+    {
+        var nbrCollectibles = PlayerPrefs.GetInt("Collectibles") != 0 ?  PlayerPrefs.GetInt("Collectibles") : 0 ;
+        collectibleText.text = "Stars Collected: " + nbrCollectibles.ToString();
+        if (nbrCollectibles == 3) collectibleText.color = Color.green;
     }
 }
